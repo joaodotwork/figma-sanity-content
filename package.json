@@ -1,0 +1,36 @@
+{
+  "name": "figma-sanity-content",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Figma plugin: run a GROQ query against any Sanity dataset and push localized strings into selected text layers.",
+  "license": "MIT",
+  "scripts": {
+    "build": "build-figma-plugin --typecheck --minify",
+    "watch": "build-figma-plugin --typecheck --watch"
+  },
+  "figma-plugin": {
+    "editorType": ["figma"],
+    "id": "figma-sanity-content",
+    "name": "Sanity Content",
+    "main": "src/main.ts",
+    "ui": "src/ui.tsx",
+    "networkAccess": {
+      "allowedDomains": [
+        "https://*.api.sanity.io",
+        "https://*.apicdn.sanity.io"
+      ],
+      "reasoning": "Reads content from the configured Sanity project's API over HTTPS using a user-supplied read token."
+    }
+  },
+  "dependencies": {
+    "@create-figma-plugin/ui": "4.0.3",
+    "@create-figma-plugin/utilities": "4.0.3",
+    "preact": "^10.19.0"
+  },
+  "devDependencies": {
+    "@create-figma-plugin/build": "4.0.3",
+    "@create-figma-plugin/tsconfig": "4.0.3",
+    "@figma/plugin-typings": "^1.127.0",
+    "typescript": "^5.4.0"
+  }
+}
